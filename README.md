@@ -15,7 +15,7 @@ A payment worker crashes just after a charge goes through. Did it work? Try agai
 - **Retries sensibly,** waiting longer each time, and stops when a retry cannot help.
 - **Sets failed jobs aside** so they can be checked and run again.
 - **Schedules jobs for later.**
-- **Shows every job** on a dashboard.
+- **Shows recent and failed jobs** on a dashboard.
 
 ## Results
 
@@ -30,7 +30,7 @@ Three test runs killed workers at random while thousands of simulated payments w
 | Jobs already charged when they ran again | 196, none charged twice |
 | Typical time to finish an interrupted job | 10 to 11 seconds |
 
-To check that the test can fail, one protection was switched off: 27 customers were then charged twice in a run of 2,000 jobs. All runs were on one laptop.
+To check that the test can fail, three protections were removed one at a time. Without the payment provider's duplicate check, 27 customers were charged twice in 2,000 jobs. The test did not notice the other two. All runs were on one laptop, with a 6-second worker timeout; the default is 30, so recovery takes longer.
 
 ## Built with
 
